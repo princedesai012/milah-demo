@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { OutfitMatchForm } from './components/OutfitMatchForm';
+import { OutfitsShowcase } from './components/OutfitsShowcase';
 import { ProcessSection } from './components/ProcessSection';
 import { WhatsAppCTA } from './components/WhatsAppCTA';
 import { WhatsAppPreviewModal } from './components/WhatsAppPreviewModal';
@@ -54,6 +55,14 @@ export function App() {
     });
   };
 
+  const handleOutfitShowcaseEnquiry = (outfitTitle: string) => {
+    const brand = getBrandName();
+    setModalState({
+      message: `Hello ${brand},\nI liked the "${outfitTitle}" from your boutique showcase and would like to see matching dupatta options (or custom dye possibilities) for it.`,
+      hasImageNote: false,
+    });
+  };
+
   const handleGeneralEnquiry = () => {
     const brand = getBrandName();
     setModalState({
@@ -67,6 +76,7 @@ export function App() {
       <Navbar />
       <main>
         <HeroSection />
+        <OutfitsShowcase onEnquireOutfit={handleOutfitShowcaseEnquiry} />
         <CollectionGrid
           onEnquireProduct={handleProductEnquiry}
           onEnquireShortlist={handleShortlistEnquiry}
